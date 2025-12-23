@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Crypto Wishlist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .nav-tab {
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 1.1em;
+            cursor: pointer;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .nav-tab:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-5px) rotateX(10deg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .nav-tab.active {
+            background: rgba(255,255,255,0.4);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102,126,234,0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .wishlist-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .wishlist-item h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .wishlist-item p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .crypto-address {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            word-break: break-all;
+            margin: 10px 0;
+        }
+
+        .donation-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #dee2e6;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-sent {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-received {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .screenshot-preview {
+            max-width: 300px;
+            max-height: 300px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .items-container {
+            margin-top: 20px;
+        }
+
+        .item-entry {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-item-btn {
+            background: #28a745;
+            margin-top: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="snow" id="snow"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎄 Christmas Crypto Wishlist 🎁</h1>
+            <p>Make wishes come true with crypto this Christmas</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('create')">Create Wishlist</button>
+            <button class="nav-tab" onclick="showTab('browse')">Browse Wishlists</button>
+        </div>
+
+        <div id="create" class="tab-content active">
+            <div class="card">
+                <h2>Create Your Wishlist</h2>
+                <form id="wishlistForm">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="userName" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Crypto Wallet Address</label>
+                        <input type="text" id="walletAddress" required placeholder="Your BTC/ETH/USDT address">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Wishlist Items</label>
+                        <div id="itemsList"></div>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <input type="text" id="itemName" placeholder="Item name">
+                            <input type="number" id="itemPrice" placeholder="Price (USD)" step="0.01">
+                            <button type="button" class="btn add-item-btn" onclick="addItem()">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Additional Message (Optional)</label>
+                        <textarea id="message" placeholder="Add a personal message..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Create Wishlist</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="browse" class="tab-content">
+            <div class="card">
+                <h2>Active Wishlists</h2>
+                <div id="wishlistsContainer">
+                    <div class="loading">Loading wishlists...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ by Vibeaman | Merry Christmas! 🎅
+        </div>
+    </div>
+
+    <script type="module">
+        // Import Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, updateDoc, doc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Your Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCW7YxIAw1gTD2S-KheT8oX-Z8IPFizcsQ",
+            authDomain: "christmas-wishlist-b87e9.firebaseapp.com",
+            projectId: "christmas-wishlist-b87e9",
+            storageBucket: "christmas-wishlist-b87e9.firebasestorage.app",
+            messagingSenderId: "1069778719426",
+            appId: "1:1069778719426:web:a692ded581d2861d6b215b",
+            measurementId: "G-8EK1KCB6KW"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Initialize snow effect
+        function createSnow() {
+            const snow = document.getElementById('snow');
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.opacity = Math.random();
+                snow.appendChild(snowflake);
+            }
+        }
+        createSnow();
+
+        // Tab switching
+        window.showTab = function(tabName) {
+            const tabs = document.querySelectorAll('.tab-content');
+            const navTabs = document.querySelectorAll('.nav-tab');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            navTabs.forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        };
+
+        // Wishlist management
+        let currentItems = [];
+
+        window.addItem = function() {
+            const name = document.getElementById('itemName').value;
+            const price = document.getElementById('itemPrice').value;
+            
+            if (name && price) {
+                currentItems.push({ name, price: parseFloat(price), status: 'pending' });
+                document.getElementById('itemName').value = '';
+                document.getElementById('itemPrice').value = '';
+                displayCurrentItems();
+            }
+        };
+
+        function displayCurrentItems() {
+            const container = document.getElementById('itemsList');
+            container.innerHTML = currentItems.map((item, index) => `
+                <div class="item-entry">
+                    <span><strong>${item.name}</strong> - $${item.price}</span>
+                    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        window.removeItem = function(index) {
+            currentItems.splice(index, 1);
+            displayCurrentItems();
+        };
+
+        document.getElementById('wishlistForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            if (currentItems.length === 0) {
+                alert('Please add at least one item to your wishlist');
+                return;
+            }
+
+            const wishlist = {
+                name: document.getElementById('userName').value,
+                wallet: document.getElementById('walletAddress').value,
+                items: currentItems,
+                message: document.getElementById('message').value,
+                created: new Date().toISOString()
+            };
+
+            try {
+                await addDoc(collection(db, 'wishlists'), wishlist);
+                alert('Wishlist created successfully! 🎉');
+                e.target.reset();
+                currentItems = [];
+                displayCurrentItems();
+            } catch (error) {
+                console.error('Error adding wishlist:', error);
+                alert('Error creating wishlist. Please try again.');
+            }
+        });
+
+        // Real-time wishlist display
+        function displayWishlists() {
+            const q = query(collection(db, 'wishlists'), orderBy('created', 'desc'));
+            
+            onSnapshot(q, (snapshot) => {
+                const container = document.getElementById('wishlistsContainer');
+                
+                if (snapshot.empty) {
+                    container.innerHTML = '<p style="text-align: center; color: #666;">No wishlists yet. Be the first to create one!</p>';
+                    return;
+                }
+
+                const wishlists = [];
+                snapshot.forEach((doc) => {
+                    wishlists.push({ id: doc.id, ...doc.data() });
+                });
+
+                container.innerHTML = wishlists.map(wishlist => `
+                    <div class="wishlist-item">
+                        <h3>🎁 ${wishlist.name}'s Wishlist</h3>
+                        ${wishlist.message ? `<p><em>"${wishlist.message}"</em></p>` : ''}
+                        
+                        <div style="margin-top: 15px;">
+                            <strong>Items:</strong>
+                            ${wishlist.items.map((item, itemIndex) => `
+                                <div style="margin: 10px 0; padding: 10px; background: white; border-radius: 8px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span><strong>${item.name}</strong> - $${item.price}</span>
+                                        <span class="status-badge status-${item.status}">
+                                            ${item.status === 'pending' ? '⏳ Available' : 
+                                              item.status === 'sent' ? '📤 Payment Sent' : 
+                                              '✅ Fulfilled'}
+                                        </span>
+                                    </div>
+                                    
+                                    ${item.status === 'pending' ? `
+                                        <div class="donation-section">
+                                            <input type="text" placeholder="Transaction hash or screenshot URL" 
+                                                   id="proof-${wishlist.id}-${itemIndex}" 
+                                                   style="margin-bottom: 10px;">
+                                            <button class="btn btn-secondary" 
+                                                    onclick="markAsSent('${wishlist.id}', ${itemIndex})">
+                                                Mark as Sent
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                    
+                                    ${item.status === 'sent' ? `
+                                        <div class="donation-section">
+                                            <p><strong>Proof:</strong> ${item.proof || 'Screenshot provided'}</p>
+                                            <button class="btn btn-success" 
+                                                    onclick="confirmReceived('${wishlist.id}', ${itemIndex})">
+                                                Confirm Received
+                                            </button>
+                                        </div>
+                                    ` : ''}
+                                    
+                                    ${item.status === 'received' && item.proof ? `
+                                        <div style="margin-top: 10px; padding: 10px; background: #d4edda; border-radius: 5px;">
+                                            <small><strong>Transaction:</strong> ${item.proof}</small>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="crypto-address">
+                            <strong>Wallet Address:</strong><br>
+                            ${wishlist.wallet}
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        window.markAsSent = async function(wishlistId, itemIndex) {
+            const proof = document.getElementById(`proof-${wishlistId}-${itemIndex}`).value;
+            if (!proof) {
+                alert('Please enter transaction hash or screenshot URL');
+                return;
+            }
+
+            try {
+                const wishlistRef = doc(db, 'wishlists', wishlistId);
+                const snapshot = await getDocs(collection(db, 'wishlists'));
+                let wishlistData;
+                
+                snapshot.forEach((d) => {
+                    if (d.id === wishlistId) {
+                        wishlistData = d.data();
+                    }
+                });
+
+                wishlistData.items[itemIndex].status = 'sent';
+                wishlistData.items[itemIndex].proof = proof;
+                
+                await updateDoc(wishlistRef, { items: wishlistData.items });
+                alert('Payment marked as sent! 🎉');
+            } catch (error) {
+                console.error('Error updating wishlist:', error);
+                alert('Error updating. Please try again.');
+            }
+        };
+
+        window.confirmReceived = async function(wishlistId, itemIndex) {
+            try {
+                const wishlistRef = doc(db, 'wishlists', wishlistId);
+                const snapshot = await getDocs(collection(db, 'wishlists'));
+                let wishlistData;
+                
+                snapshot.forEach((d) => {
+                    if (d.id === wishlistId) {
+                        wishlistData = d.data();
+                    }
+                });
+
+                wishlistData.items[itemIndex].status = 'received';
+                
+                await updateDoc(wishlistRef, { items: wishlistData.items });
+                alert('Gift confirmed! Thank you! 🎁');
+            } catch (error) {
+                console.error('Error updating wishlist:', error);
+                alert('Error updating. Please try again.');
+            }
+        };
+
+        // Initial display
+        displayWishlists();
+    </script>
+</body>
+</html>
